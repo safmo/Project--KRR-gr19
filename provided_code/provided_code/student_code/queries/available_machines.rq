@@ -1,0 +1,12 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+# Example: retrieve machines whose current state is Idle.
+# This assumes the example namespace, Machine class, and literal state model.
+# Run after RDF updates and OWL reasoning so subclass instances have type Machine.
+# Adapt the vocabulary if your ontology uses different names or state individuals.
+SELECT ?machine
+WHERE {
+  ?machine a :Machine ;
+           :hasState "Idle" .
+}
+ORDER BY ?machine

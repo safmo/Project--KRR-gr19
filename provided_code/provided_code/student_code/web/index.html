@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KRR Project Dashboard</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div>
+      <p class="kicker">Your KRR project</p>
+      <h1>Factory Digital Twin</h1>
+    </div>
+    <div class="controls" aria-label="Simulation controls">
+      <label class="scenario-control">Scenario
+        <select id="scenario">
+          <option value="normal">Normal flow</option>
+          <option value="failure">Machine failure</option>
+        </select>
+      </label>
+      <button id="reset" class="icon-button" title="Reset simulation" aria-label="Reset simulation">↻</button>
+      <div class="run-controls">
+        <button id="step" class="primary" title="Advance one tick"><span aria-hidden="true">▷</span> Step</button>
+        <button id="run" title="Run simulation"><span aria-hidden="true">▶</span> Run</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="status-band" aria-label="Simulation summary">
+      <div><span>Tick</span><strong id="tick">0</strong></div>
+      <div><span>Jobs</span><strong id="product-total">0</strong></div>
+      <div><span>Completed</span><strong id="completed-total">0</strong></div>
+      <div><span>RDF triples</span><strong id="triple-total">0</strong></div>
+      <div class="system-state"><span>System</span><strong id="system-state"><i></i> Ready</strong></div>
+    </section>
+
+    <section class="factory-section">
+      <div class="section-heading">
+        <div><p class="kicker">Physical system</p><h2>Production flow</h2></div>
+        <p id="decision-summary" class="decision-summary">Waiting for assignments</p>
+      </div>
+      <p id="latest-changes" class="latest-changes" aria-live="polite">Initial factory state</p>
+      <div id="factory-flow" class="factory-flow" aria-label="Factory production flow"></div>
+    </section>
+
+    <section class="progress-section">
+      <details open>
+        <summary>Implementation progress <span id="progress"></span></summary>
+        <p class="section-note">These are progress hints, not correctness checks.</p>
+        <div id="checks" class="checks"></div>
+      </details>
+      <p id="runtime-error" class="runtime-error" role="alert" hidden></p>
+    </section>
+    <section class="workspace" aria-labelledby="runtime-heading">
+      <div class="runtime-heading">
+        <h2 id="runtime-heading">Follow the current tick</h2>
+        <p class="section-note">Choose a stage to inspect its details.</p>
+      </div>
+      <div id="knowledge-flow" class="knowledge-flow" aria-label="Current knowledge flow"></div>
+      <div class="tabs flow-tabs" role="tablist" aria-label="Knowledge flow details">
+        <button role="tab" aria-selected="true" data-tab="observe">01 Observe</button>
+        <button role="tab" aria-selected="false" data-tab="represent">02 Represent</button>
+        <button role="tab" aria-selected="false" data-tab="queries">03 Query</button>
+        <button role="tab" aria-selected="false" data-tab="facts">04 Translate</button>
+        <button role="tab" aria-selected="false" data-tab="reasoning">05 Reason</button>
+        <button role="tab" aria-selected="false" data-tab="decision">06 Decide</button>
+        <button role="tab" aria-selected="false" data-tab="action">07 Act</button>
+      </div>
+      <div id="observe" class="tab-panel active" role="tabpanel"></div>
+      <div id="represent" class="tab-panel" role="tabpanel"><p id="representation-summary"></p><pre></pre><details><summary>Full reasoning graph</summary><pre id="full-rdf-graph"></pre></details></div>
+      <div id="queries" class="tab-panel" role="tabpanel"></div>
+      <div id="facts" class="tab-panel" role="tabpanel"><pre></pre></div>
+      <div id="reasoning" class="tab-panel" role="tabpanel"></div>
+      <div id="decision" class="tab-panel" role="tabpanel"></div>
+      <div id="action" class="tab-panel" role="tabpanel"></div>
+      <details class="implementation-details">
+        <summary>Implementation references</summary>
+        <div id="implementation-references"></div>
+      </details>
+    </section>
+  </main>
+
+  <div id="error" class="toast" role="alert" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>

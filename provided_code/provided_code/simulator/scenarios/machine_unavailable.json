@@ -1,0 +1,13 @@
+{
+  "name": "Assembly-machine failure and reassignment",
+  "processing_times": {"Drilling": 2, "Milling": 3, "Assembly": 3, "Inspection": 2},
+  "initial_jobs": [
+    {"job": "JobA1", "product": "ProductA1", "product_type": "ProductA"},
+    {"job": "JobA2", "product": "ProductA2", "product_type": "ProductA"},
+    {"job": "JobB1", "product": "ProductB1", "product_type": "ProductB"}
+  ],
+  "scheduled_events": [
+    {"tick": 2, "event": "machine_state", "machine": "M4", "state": "Unavailable"},
+    {"tick": 9, "event": "machine_state", "machine": "M4", "state": "Idle"}
+  ]
+}

@@ -1,0 +1,212 @@
+@prefix : <https://example.org/krr-manufacturing#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+:ManufacturingOntology a owl:Ontology ;
+    rdfs:label "Manufacturing digital-twin ontology" .
+
+# TODO Task 2
+# 1. Define the class hierarchy for machines, machine types, products,
+#    production jobs, operations, sensors, observations, and workstations.
+# 2. Choose object and data properties suitable for your ontology.
+# 3. Add domains, ranges, inverses, functionality, and useful restrictions.
+# 4. Model machine-type capability axioms so capability links are inferred.
+# 5. Add the static factory individuals M1-M6, WS1-WS3, Sensor1-Sensor6,
+#    and the four operation individuals.
+#
+# The example adapter uses canPerformOperation; you may adapt its vocabulary.
+# Do not assert capability links directly on M1-M6. Those triples must be
+# entailed from each machine's type and your OWL axioms.
+:ManufacturingOntology a owl:Ontology ;
+    rdfs:label "Manufacturing digital-twin ontology" .
+
+# An OWL RL reasoner materializes each required capability for instances.
+:Machine a owl:Class .
+
+:DrillingMachine a owl:Class ;
+    rdfs:subClassOf :Machine, [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Drilling
+    ] .
+
+:MillingMachine a owl:Class ;
+    rdfs:subClassOf :Machine, [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Milling
+    ] .
+
+:MultiPurposeMachine a owl:Class ;
+    rdfs:subClassOf :Machine, [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Drilling
+    ], [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Milling
+    ] .
+
+:AssemblyMachine a owl:Class ;
+    rdfs:subClassOf :Machine, [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Assembly
+    ] .
+
+:InspectionMachine a owl:Class ;
+    rdfs:subClassOf :Machine, [
+        a owl:Restriction ;
+        owl:onProperty :canPerformOperation ;
+        owl:hasValue :Inspection
+    ] .
+
+:Product a owl:Class .
+
+:ProductionJob a owl:Class .
+
+:Operation a owl:Class .
+
+:Sensor a owl:Class .
+
+:Observation a owl:Class .
+
+:Workstation a owl:Class .
+
+:SensorObservation a owl:Class ;
+    rdfs:subClassOf :Observation .
+
+:StatefulEntity a owl:Class .
+:Machine rdfs:subClassOf :StatefulEntity .
+:ProductionJob rdfs:subClassOf :StatefulEntity .
+
+# Current state and assignment are single-valued.
+:canPerformOperation a owl:ObjectProperty ;
+    rdfs:domain :Machine ;
+    rdfs:range :Operation .
+
+:locatedAt a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Machine ;
+    rdfs:range :Workstation ;
+    owl:inverseOf :hostsMachine .
+
+:hostsMachine a owl:ObjectProperty ;
+    rdfs:domain :Workstation ;
+    rdfs:range :Machine .
+
+:monitorsMachine a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Sensor ;
+    rdfs:range :Machine ;
+    owl:inverseOf :hasSensor .
+
+:hasSensor a owl:ObjectProperty ;
+    rdfs:domain :Machine ;
+    rdfs:range :Sensor .
+
+:assignedMachine a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :ProductionJob ;
+    rdfs:range :Machine ;
+    owl:inverseOf :processingJob .
+
+:processingJob a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :Machine ;
+    rdfs:range :ProductionJob .
+
+:producesProduct a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :ProductionJob ;
+    rdfs:range :Product .
+
+:nextOperation a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :ProductionJob ;
+    rdfs:range :Operation .
+
+:completedOperation a owl:ObjectProperty ;
+    rdfs:domain :ProductionJob ;
+    rdfs:range :Operation .
+
+:operationRoute a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :ProductionJob ;
+    rdfs:range rdf:List .
+
+:reportedBy a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :SensorObservation ;
+    rdfs:range :Sensor .
+
+:observedMachine a owl:ObjectProperty, owl:FunctionalProperty ;
+    rdfs:domain :SensorObservation ;
+    rdfs:range :Machine .
+
+:hasState a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :StatefulEntity ;
+    rdfs:range xsd:string .
+
+:remainingTicks a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Machine ;
+    rdfs:range xsd:integer .
+
+:productType a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Product ;
+    rdfs:range xsd:string .
+
+:observationTick a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:integer .
+
+:observedProperty a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :SensorObservation ;
+    rdfs:range xsd:string .
+
+:observedValue a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :SensorObservation ;
+    rdfs:range xsd:string .
+
+:eventType a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:string .
+
+:eventPayload a owl:DatatypeProperty, owl:FunctionalProperty ;
+    rdfs:domain :Observation ;
+    rdfs:range xsd:string .
+
+# Static factory individuals.
+:Drilling a owl:NamedIndividual, :Operation .
+:Milling a owl:NamedIndividual, :Operation .
+:Assembly a owl:NamedIndividual, :Operation .
+:Inspection a owl:NamedIndividual, :Operation .
+
+:WS1 a owl:NamedIndividual, :Workstation .
+:WS2 a owl:NamedIndividual, :Workstation .
+:WS3 a owl:NamedIndividual, :Workstation .
+
+:M1 a owl:NamedIndividual, :DrillingMachine ;
+    :locatedAt :WS1 .
+:Sensor1 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M1 .
+
+:M2 a owl:NamedIndividual, :MultiPurposeMachine ;
+    :locatedAt :WS1 .
+:Sensor2 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M2 .
+
+:M3 a owl:NamedIndividual, :MillingMachine ;
+    :locatedAt :WS2 .
+:Sensor3 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M3 .
+
+:M4 a owl:NamedIndividual, :AssemblyMachine ;
+    :locatedAt :WS2 .
+:Sensor4 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M4 .
+
+:M5 a owl:NamedIndividual, :AssemblyMachine ;
+    :locatedAt :WS3 .
+:Sensor5 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M5 .
+
+:M6 a owl:NamedIndividual, :InspectionMachine ;
+    :locatedAt :WS3 .
+:Sensor6 a owl:NamedIndividual, :Sensor ;
+    :monitorsMachine :M6 .

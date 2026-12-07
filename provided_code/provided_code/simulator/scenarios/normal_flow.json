@@ -1,0 +1,12 @@
+{
+  "name": "Flexible production with competing jobs",
+  "processing_times": {"Drilling": 2, "Milling": 3, "Assembly": 3, "Inspection": 2},
+  "initial_jobs": [
+    {"job": "JobA1", "product": "ProductA1", "product_type": "ProductA"},
+    {"job": "JobB1", "product": "ProductB1", "product_type": "ProductB"},
+    {"job": "JobC1", "product": "ProductC1", "product_type": "ProductC"}
+  ],
+  "scheduled_events": [
+    {"tick": 4, "event": "new_job", "job": "JobA2", "product": "ProductA2", "product_type": "ProductA"}
+  ]
+}
