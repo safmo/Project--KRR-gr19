@@ -210,3 +210,5 @@
     :locatedAt :WS3 .
 :Sensor6 a owl:NamedIndividual, :Sensor ;
     :monitorsMachine :M6 .
+
+    # test 
