@@ -19,8 +19,6 @@
 # The example adapter uses canPerformOperation; you may adapt its vocabulary.
 # Do not assert capability links directly on M1-M6. Those triples must be
 # entailed from each machine's type and your OWL axioms.
-:ManufacturingOntology a owl:Ontology ;
-    rdfs:label "Manufacturing digital-twin ontology" .
 
 # An OWL RL reasoner materializes each required capability for instances.
 :Machine a owl:Class .
