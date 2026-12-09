@@ -1,0 +1,7 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+SELECT DISTINCT ?machine ?operation
+WHERE {
+  ?machine :canPerformOperation ?operation .
+}
+ORDER BY ?machine ?operation
