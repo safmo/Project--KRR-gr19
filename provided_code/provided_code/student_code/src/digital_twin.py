@@ -1,16 +1,22 @@
 """Implement your RDF digital twin here."""
 
+
 from __future__ import annotations
 
+import json
 from pathlib import Path
 from typing import Any, Iterable
 
-from rdflib import Graph, Namespace
+from rdflib import BNode, Graph, Literal, Namespace
+from rdflib.collection import Collection
+from rdflib.namespace import RDF
 
 from student_code.provided.kg_to_asp import asp_name, graph_to_asp
 from student_code.provided.owl_reasoner import run_owl_reasoner
 
 EX = Namespace("https://example.org/krr-manufacturing#")
+
+
 
 """Update the RDF graph from the latest simulator state.
 
