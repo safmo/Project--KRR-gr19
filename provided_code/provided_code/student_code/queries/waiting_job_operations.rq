@@ -1,0 +1,9 @@
+PREFIX : <https://example.org/krr-manufacturing#>
+
+SELECT DISTINCT ?job ?operation
+WHERE {
+  ?job a :ProductionJob ;
+       :hasState "Waiting" ;
+       :nextOperation ?operation .
+}
+ORDER BY ?job ?operation
