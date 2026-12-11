@@ -1,0 +1,14 @@
+{
+  "name": "Machine fails while processing (interruption + restart)",
+  "processing_times": {"Drilling": 2, "Milling": 3, "Assembly": 3, "Inspection": 2},
+  "initial_jobs": [
+    {"job": "JobA1", "product": "ProductA1", "product_type": "ProductA"},
+    {"job": "JobB1", "product": "ProductB1", "product_type": "ProductB"},
+    {"job": "JobC1", "product": "ProductC1", "product_type": "ProductC"}
+  ],
+  "scheduled_events": [
+    {"tick": 1, "event": "machine_state", "machine": "M3", "state": "Unavailable"},
+    {"tick": 4, "event": "machine_state", "machine": "M4", "state": "Unavailable"},
+    {"tick": 6, "event": "machine_state", "machine": "M3", "state": "Idle"}
+  ]
+}
