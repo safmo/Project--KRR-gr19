@@ -1,0 +1,76 @@
+% Draft of Section 1 for project_report_template.tex (Task 1).
+% Paste it over the \section{Problem and Competency Questions} block of the
+% report. Draft for review together before it goes into the final report.
+
+\section{Problem and Competency Questions}
+
+The physical system is a simulated flexible manufacturing plant with three
+workstations and six machines: a drilling machine (M1) and a multi-purpose
+drilling/milling machine (M2) at WS1, a milling machine (M3) and an assembly
+machine (M4) at WS2, and an assembly machine (M5) and an inspection machine (M6)
+at WS3. Each production job produces one product of type A
+(Drilling~$\rightarrow$~Assembly~$\rightarrow$~Inspection),
+B (Milling~$\rightarrow$~Assembly~$\rightarrow$~Inspection) or
+C (Drilling~$\rightarrow$~Milling~$\rightarrow$~Inspection), and must perform
+these operations in order. Machines are \textit{Idle}, \textit{Processing} or
+\textit{Unavailable}; jobs are \textit{Waiting}, \textit{Processing} or
+\textit{Completed}. The simulator reports job arrivals, assignments, completed
+operations, machine state changes and sensor readings. A machine may fail
+while processing: its job then returns to \textit{Waiting}, the interrupted
+operation must restart, and operations already completed are kept.
+
+The problem is \emph{dynamic production job assignment}: at every tick, decide
+which ready jobs to assign to which machines. A job is \emph{ready} when it is
+waiting, is not assigned, and all earlier operations of its route are
+completed; its required operation is then the first uncompleted step of the
+route. A machine is \emph{suitable} for a job if it can perform that operation,
+which follows from its machine type rather than being stated per machine, and
+\emph{available} if it is idle and not already assigned. Each machine processes
+at most one job and each job uses at most one machine at a time.
+
+\paragraph{Scope.} The only action is \texttt{assign\_job(job, machine)}.
+Transportation and buffers are abstracted away, as in the simulator, and we do
+not plan ahead over future ticks: each decision uses the current state of the
+digital twin only. Sensors, workstations and observations are represented in
+the knowledge graph, but the decision uses only machine types, states, routes
+and assignments.
+
+Table~\ref{tab:cqs} lists the competency questions the digital twin must answer
+and the component that answers each one. CQ1, CQ2 and CQ4 return no answers on
+the asserted graph alone and depend on OWL reasoning (Section~2.2).
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}p{0.04\linewidth}p{0.47\linewidth}p{0.29\linewidth}p{0.10\linewidth}@{}}
+\toprule
+ & Competency question & Answered by & Needs OWL inference \\
+\midrule
+CQ1 & Which operations can each machine perform? &
+  \texttt{machine\_capabilities.rq} & yes \\
+CQ2 & Which machines are currently available? &
+  \texttt{available\_machines.rq}; ASP \texttt{available/1} & yes \\
+CQ3 & Which jobs are waiting, and which operation does each require next? &
+  \texttt{waiting\_job\_operations.rq}; ASP \texttt{ready\_job/1}, \texttt{requires/2} & no \\
+CQ4 & Which available machines can perform the next operation of each waiting job? &
+  \texttt{available\_machine\_candidates.rq}; ASP \texttt{suitable/2} & yes \\
+CQ5 & Which ready jobs should be assigned to which machines now, so that every job gets at most one machine, every machine at most one job, and only capable, available machines are used? &
+  ASP \texttt{assign/2} (choice rule, constraints, optimisation) & via CQ1 \\
+CQ6 & When a machine becomes unavailable, which jobs are affected, and how does the assignment change? &
+  re-evaluating CQ2--CQ5 after each twin update & via CQ1 \\
+\bottomrule
+\end{tabular}
+\caption{Competency questions and the components that answer them.}
+\label{tab:cqs}
+\end{table}
+
+% Evidence for Section 4 (Evaluation and Results), measured on the current main branch:
+% - normal_flow, tick 0: machine_capabilities 0 rows on the asserted graph,
+%   7 rows after OWL RL; available_machines 0 -> 6; candidates 0 -> 6.
+% - At every tick of all three scenarios the SPARQL answers to CQ2-CQ4 agree
+%   with the ASP atoms available/1, ready_job/1 and suitable/2.
+% - CQ5: tick 0 of normal_flow assigns JobA1->M1, JobB1->M3, JobC1->M2.
+% - CQ6: machine_unavailable, tick 2 (M4 unavailable): JobA1 and JobA2 both need
+%   Assembly, only M5 is suitable, so exactly one is assigned (JobA2->M5).
+%   machine_fails_while_processing, tick 1: M3 fails, JobB1 is interrupted and
+%   waits for Milling; M2 is busy, so no candidate exists and nothing is assigned.
