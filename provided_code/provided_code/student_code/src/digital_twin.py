@@ -1,8 +1,5 @@
 """Implement your RDF digital twin here."""
-
-
 from __future__ import annotations
-
 import json
 from pathlib import Path
 from typing import Any, Iterable
@@ -15,23 +12,6 @@ from student_code.provided.kg_to_asp import asp_name, graph_to_asp
 from student_code.provided.owl_reasoner import run_owl_reasoner
 
 EX = Namespace("https://example.org/krr-manufacturing#")
-
-
-
-"""Update the RDF graph from the latest simulator state.
-
-        TODO Task 3:
-        - rebuild the graph from the ontology and current asserted facts;
-        - preserve observation history if desired;
-        - represent current machine states without retaining stale states;
-        - represent products and production jobs;
-        - represent next and completed operations and current assignments;
-        - translate sensor observations into RDF individuals;
-        - invoke self.reason() after the explicit graph is complete.
-        """
-
-"""Represent the current manufacturing state as an OWL-expanded RDF graph."""
-
 class DigitalTwin:
     def __init__(self, ontology_path: Path) -> None:
         self.ontology_path = ontology_path
